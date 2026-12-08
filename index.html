@@ -244,6 +244,16 @@ button.big{padding:16px;font-size:17px}
 .modeseg button{border:0;background:none;border-radius:8px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--muted)}
 .modeseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
 .allhead{justify-content:flex-start;gap:12px}.allhead h2{margin:0}.allhead .badge{margin-left:auto}.lsbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lsbar .modeseg{margin-right:auto}.lsbar input{max-width:260px}#sesForm.salemode .seonly{display:none}#sesForm:not(.salemode) #abRow{display:none}.salehint{display:none;margin-bottom:8px}#sesForm.salemode .salehint{display:block}
+.sesfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.plbl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:-4px}
+.ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ptile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px 8px;color:var(--ink);cursor:pointer}
+.ptile .pic{font-size:28px;line-height:1.1}.ptile b{font-size:13px}.ptile small{font-size:11px;color:var(--muted);font-weight:600}
+.ptile:hover{border-color:var(--accent)}.ptile.open{border-color:var(--ink)}.ptile.has{background:var(--soft);border-color:#e6c400}
+.ptile .cnt{position:absolute;top:5px;right:6px;min-width:20px;height:20px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.pprices{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.pprices:empty{display:none}
+.pprices .ablbl{margin-right:4px}
+.pchip{border:1px solid #e6c400;background:var(--accent);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer}
 .xrow{display:grid;grid-template-columns:minmax(0,1.4fr) 80px auto 34px;gap:6px;align-items:center}
 .xrow input{padding:8px 10px}
 .mini{display:inline-flex;background:#f0f2f5;border-radius:8px;padding:2px}
@@ -550,7 +560,7 @@ dialog{border-radius:22px;box-shadow:0 30px 80px #10161a40}
     <div id="chgAlert" class="chgalert hidden" role="status"></div>
     <div id="owedBox" class="card owedcard hidden"></div>
     <div class="card">
-      <div class="row sesheadrow"><h2 id="sesTitle">Yeni seans</h2><div class="modeseg" role="group" aria-label="Nə yazılır?"><button type="button" class="on" data-smode="ses">Seans</button><button type="button" data-smode="sale">Yalnız abonement / məhsul</button></div><span class="badge" id="sesCount">Bu gün: 0 seans</span><div class="pact" style="margin-left:auto"><button type="button" class="secondary sm" data-xopen>🔄 Xırda əlavə et</button><button type="button" class="secondary sm" data-go="allses">Bütün seanslar →</button></div></div>
+      <div class="row sesheadrow"><h2 id="sesTitle">Yeni seans</h2><div class="modeseg" role="group" aria-label="Nə yazılır?"><button type="button" class="on" data-smode="ses">Seans</button><button type="button" data-smode="sale">Yalnız abonement / məhsul</button></div><span class="badge" id="sesCount">Bu gün: 0 seans</span></div>
       <fieldset id="sesSet" class="plain">
       <form id="sesForm" class="sesgrid sectiongap" novalidate>
         <div class="stack">
@@ -565,7 +575,7 @@ dialog{border-radius:22px;box-shadow:0 30px 80px #10161a40}
             <div class="padhead"><h3>Müştəri nə verdi? <span class="muted small" style="font-weight:500">toxunmasanız — pul dəqiqdir</span></h3><div class="actions"><button type="button" class="secondary sm" data-clear="sin">Təmizlə</button><span class="badge" id="sInTotal">0 ₼</span></div></div>
             <div id="padSin"></div>
           </div>
-          <div class="field"><div id="saleHint" class="notice salehint">Müştəri seans almır — yalnız abonement və ya məhsul alır. Aşağıdan seçin.</div><div class="abrow" id="abRow"></div><div id="sExtras" class="stack"></div><button type="button" class="secondary sm" id="xAdd" style="align-self:flex-start">+ Krem / məhsul əlavə et</button><datalist id="prodList"></datalist></div>
+          <div class="field"><div id="saleHint" class="notice salehint">Müştəri seans almır — yalnız abonement və ya məhsul alır. Aşağıdan seçin.</div><div class="abrow" id="abRow"></div><div class="plbl">Məhsullar</div><div id="pTiles" class="ptiles"></div><div id="pPrices" class="pprices"></div><div id="sExtras" class="stack"></div><button type="button" class="secondary sm" id="xAdd" style="align-self:flex-start">+ Krem / məhsul əlavə et</button><datalist id="prodList"></datalist></div>
           <div id="sPreview" class="sumbox"></div>
           <label class="tipchk hidden" id="sTipWrap"><input type="checkbox" id="sTipChk"><span>Müştəri qalığı götürmədi — <b id="sTipAmt"></b> bəxşiş kimi yaz (<span id="sTipWho"></span>)</span></label>
           <button type="submit" class="primary wide big" id="sSave">✓ Yadda saxla</button>
@@ -574,6 +584,7 @@ dialog{border-radius:22px;box-shadow:0 30px 80px #10161a40}
         </div>
       </form>
       </fieldset>
+      <div class="sesfoot"><button type="button" class="secondary" data-xopen>🔄 Xırda əlavə et</button><button type="button" class="secondary" data-go="allses">Bütün seanslar →</button></div>
     </div>
   </section>
 
@@ -760,6 +771,8 @@ const L10N=[
 ["yanvar","января","January"],["fevral","февраля","February"],["mart","марта","March"],["aprel","апреля","April"],["may","мая","May"],["iyun","июня","June"],["iyul","июля","July"],["avqust","августа","August"],["sentyabr","сентября","September"],["oktyabr","октября","October"],["noyabr","ноября","November"],["dekabr","декабря","December"],
 // --- İcmal
 ["Abonement sat","Продать абонемент","Sell membership"],
+["Məhsullar","Товары","Products"],
+["qiymət yaz","введите цену","enter price"],
 ["+ Yeni seans","+ Новый сеанс","+ New session"],
 ["Növbə:","Смена:","Shift:"],
 ["açılış","открытие","opened"],
@@ -2107,6 +2120,8 @@ function backup(){download('kassa-ehtiyat-'+dateNow()+'.json',JSON.stringify(sta
 
 /* ================= Seanslar (solyari jurnalı) ================= */
 const PAYS={cash:'Nağd',card:'Kart',abon:'Abonement',free:'Pulsuz'}
+const PRODUCTS=[{n:'Krem',ic:'🧴',p:[7,12]},{n:'Losyon',ic:'🧴',p:[60,70,90]},{n:'Stiker',ic:'🏷️',p:[]},{n:'Red Bull',ic:'🥫',p:[6]},{n:'Fresh',ic:'🧃',p:[6]},{n:'Baton',ic:'🍫',p:[3]},{n:'Vibra Nano',ic:'⚡',p:[3]}];
+let pOpen=null;
 const ABON_PLANS=[{name:'Gold abonement',label:'Gold',price:10000},{name:'Diamond abonement',label:'Diamond',price:20000}];
 const isAbonSale=e=>/abonement/i.test(e.name)||ABON_PLANS.some(p=>lc(p.label)===lc(e.name.trim()));
 const MINS=PT_MINS;
@@ -2206,7 +2221,11 @@ function renderSesForm(){
   $('sMins').innerHTML=MINS.map(x=>{const p=priceFor(sCab,x);return `<button type="button" class="pick mn ${x===m?'on':''}" data-min="${x}"><span class="mnum">${x}<i> dəq</i></span>${p?`<span class="mprice"><b>${p/100}</b> manat</span>`:''}</button>`}).join('');
   $('sPays').innerHTML=Object.entries(PAYS).map(([k,v])=>`<button type="button" class="${k===sPay?'on':''}" data-pay="${k}">${v}</button>`).join('');
 }
+function addProd(n,price){const k=sExtras.findIndex(e=>!e.name.trim()&&!String(e.price).trim());const row={name:n,price:String(price),pay:sPay==='card'?'card':'cash'};if(k>=0)sExtras[k]=row;else sExtras.push(row)}
 function renderExtras(){
+  $('pTiles').innerHTML=PRODUCTS.map(x=>{const c=sExtras.filter(e=>lc(e.name)===lc(x.n)).length;return `<button type="button" class="ptile ${c?'has':''} ${pOpen===x.n?'open':''}" data-prod="${esc(x.n)}"><span class="pic">${x.ic}</span><b>${esc(x.n)}</b><small>${x.p.length>1?x.p.join(' · ')+' ₼':x.p.length?x.p[0]+' ₼':'qiymət yaz'}</small>${c?`<span class="cnt">${c}</span>`:''}</button>`}).join('');
+  const op=PRODUCTS.find(x=>x.n===pOpen);
+  $('pPrices').innerHTML=op?`<span class="ablbl">${esc(op.n)} — qiyməti seçin:</span>`+op.p.map(v=>`<button type="button" class="pchip" data-pprice="${v}">${v} ₼</button>`).join(''):'';
   $('abRow').innerHTML=`<span class="ablbl">Abonement sat:</span>`+ABON_PLANS.map((p,i)=>{const on=sExtras.some(e=>lc(e.name)===lc(p.name));return `<button type="button" class="abchip ${on?'on':''}" data-abon="${i}"><b>${p.label}</b><span>${p.price/100} manat</span></button>`}).join('');
   $('sExtras').innerHTML=sExtras.map((e,i)=>`<div class="xrow" data-xi="${i}"><input data-xf="name" list="prodList" value="${esc(e.name)}" placeholder="Məhsul" maxlength="40" autocomplete="off"><input data-xf="price" inputmode="numeric" value="${esc(e.price)}" placeholder="₼" autocomplete="off"><span class="mini"><button type="button" class="${e.pay==='cash'?'on':''}" data-xpay="cash">Nağd</button><button type="button" class="${e.pay==='card'?'on':''}" data-xpay="card">Kart</button></span><button type="button" class="danger sm" data-xdel aria-label="Məhsulu sil">✕</button></div>`).join('');
   $('prodList').innerHTML=state.products.map(p=>`<option value="${esc(p)}">`).join('');
@@ -2251,7 +2270,7 @@ function sPreview(){
   {const show=!!state.active&&track&&c.cash>0&&c.given>0&&!c.changeFail&&!c.err;$('sTipWrap').classList.toggle('hidden',!show);if(show){$('sTipAmt').textContent=fmt(c.given);$('sTipWho').textContent=state.active.worker}else{$('sTipChk').checked=false;sTipChange=false}}
 }
 function resetSes(){
-  sOwe=false;$('sName').value='';$('sMin').value='';$('sPrice').value='';sCab=null;sPay='cash';sPriceDirty=false;sExtras=[];
+  sOwe=false;$('sName').value='';$('sMin').value='';$('sPrice').value='';sCab=null;sPay='cash';sPriceDirty=false;sExtras=[];pOpen=null;
   setPad('sin',blank());renderExtras();renderSesForm();nameHint();suggestPrice();sPreview();$('sName').focus();
 }
 let lsFilter='all';
@@ -2441,6 +2460,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.min){$('sMin').value=b.dataset.min;renderSesForm();suggestPrice();sPreview()}
   if(b.dataset.pay){sPay=b.dataset.pay;if(sPay==='cash'||sPay==='card'){sExtras.forEach(x=>{if(!x.name&&!x.price)x.pay=sPay})}renderSesForm();sPreview()}
   if(b.dataset.xpay){const i=+b.closest('[data-xi]').dataset.xi;sExtras[i].pay=b.dataset.xpay;renderExtras();sPreview()}
+  if(b.dataset.prod){const x=PRODUCTS.find(v=>v.n===b.dataset.prod);if(x.p.length<2){addProd(x.n,x.p.length?x.p[0]:'');pOpen=null;renderExtras();sPreview();if(!x.p.length)$('sExtras').querySelector('.xrow:last-child [data-xf=price]')?.focus();return}if(false){}else pOpen=pOpen===x.n?null:x.n;renderExtras();sPreview();return}
+  if(b.dataset.pprice){addProd(pOpen,b.dataset.pprice);renderExtras();sPreview();return}
   if(b.dataset.abon!==undefined){const p=ABON_PLANS[+b.dataset.abon],j=sExtras.findIndex(e=>lc(e.name)===lc(p.name));if(j>=0)sExtras.splice(j,1);else{const k=sExtras.findIndex(e=>!e.name.trim()&&!String(e.price).trim());const row={name:p.name,price:moneyInput(p.price),pay:sPay==='card'?'card':'cash'};if(k>=0)sExtras[k]=row;else sExtras.push(row)}renderExtras();sPreview()}
   if(b.dataset.smode){setSMode(b.dataset.smode);if(b.dataset.smode==='sale'&&!sExtras.length)$('sName').focus()}
   if(b.dataset.xdel!==undefined){const i=+b.closest('[data-xi]').dataset.xi;sExtras.splice(i,1);renderExtras();sPreview()}
