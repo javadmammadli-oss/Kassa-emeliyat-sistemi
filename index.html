@@ -2120,7 +2120,7 @@ function backup(){download('kassa-ehtiyat-'+dateNow()+'.json',JSON.stringify(sta
 
 /* ================= Seanslar (solyari jurnalı) ================= */
 const PAYS={cash:'Nağd',card:'Kart',abon:'Abonement',free:'Pulsuz'}
-const PRODUCTS=[{n:'Krem',ic:'🧴',p:[7,12]},{n:'Losyon',ic:'🧴',p:[60,70,90]},{n:'Stiker',ic:'🏷️',p:[]},{n:'Red Bull',ic:'🥫',p:[6]},{n:'Fresh',ic:'🧃',p:[6]},{n:'Baton',ic:'🍫',p:[3]},{n:'Vibra Nano',ic:'⚡',p:[3]}];
+const PRODUCTS=[{n:'Krem',ic:'🧴',p:[7,12]},{n:'Losyon',ic:'🧴',p:[60,70,90]},{n:'Stiker',ic:'🏷️',p:[0]},{n:'Red Bull',ic:'🥫',p:[6]},{n:'Fresh',ic:'🧃',p:[6]},{n:'Baton',ic:'🍫',p:[3]},{n:'Vibra Nano',ic:'⚡',p:[3]}];
 let pOpen=null;
 const ABON_PLANS=[{name:'Gold abonement',label:'Gold',price:10000},{name:'Diamond abonement',label:'Diamond',price:20000}];
 const isAbonSale=e=>/abonement/i.test(e.name)||ABON_PLANS.some(p=>lc(p.label)===lc(e.name.trim()));
@@ -2223,7 +2223,7 @@ function renderSesForm(){
 }
 function addProd(n,price){const k=sExtras.findIndex(e=>!e.name.trim()&&!String(e.price).trim());const row={name:n,price:String(price),pay:sPay==='card'?'card':'cash'};if(k>=0)sExtras[k]=row;else sExtras.push(row)}
 function renderExtras(){
-  $('pTiles').innerHTML=PRODUCTS.map(x=>{const c=sExtras.filter(e=>lc(e.name)===lc(x.n)).length;return `<button type="button" class="ptile ${c?'has':''} ${pOpen===x.n?'open':''}" data-prod="${esc(x.n)}"><span class="pic">${x.ic}</span><b>${esc(x.n)}</b><small>${x.p.length>1?x.p.join(' · ')+' ₼':x.p.length?x.p[0]+' ₼':'qiymət yaz'}</small>${c?`<span class="cnt">${c}</span>`:''}</button>`}).join('');
+  $('pTiles').innerHTML=PRODUCTS.map(x=>{const c=sExtras.filter(e=>lc(e.name)===lc(x.n)).length;return `<button type="button" class="ptile ${c?'has':''} ${pOpen===x.n?'open':''}" data-prod="${esc(x.n)}"><span class="pic">${x.ic}</span><b>${esc(x.n)}</b><small>${x.p.length>1?x.p.join(' · ')+' ₼':x.p[0]?x.p[0]+' ₼':x.p.length?'Pulsuz':'qiymət yaz'}</small>${c?`<span class="cnt">${c}</span>`:''}</button>`}).join('');
   const op=PRODUCTS.find(x=>x.n===pOpen);
   $('pPrices').innerHTML=op?`<span class="ablbl">${esc(op.n)} — qiyməti seçin:</span>`+op.p.map(v=>`<button type="button" class="pchip" data-pprice="${v}">${v} ₼</button>`).join(''):'';
   $('abRow').innerHTML=`<span class="ablbl">Abonement sat:</span>`+ABON_PLANS.map((p,i)=>{const on=sExtras.some(e=>lc(e.name)===lc(p.name));return `<button type="button" class="abchip ${on?'on':''}" data-abon="${i}"><b>${p.label}</b><span>${p.price/100} manat</span></button>`}).join('');
@@ -2233,7 +2233,7 @@ function renderExtras(){
 function sCalc(){
   const sale=sMode==='sale',s=state.active,name=$('sName').value.trim(),min=sale?0:parseCount($('sMin').value),paid=!sale&&(sPay==='cash'||sPay==='card');
   const price=paid?parseMoney($('sPrice').value):0;let err='';const extras=[];
-  for(const e of sExtras){const n=e.name.trim(),p=parseMoney(e.price);if(!n&&!String(e.price).trim())continue;if(!n){err=err||'Məhsulun adını yazın.';continue}if(!(p>0)){err=err||`«${n}» üçün qiyməti tam manatla yazın.`;continue}extras.push({name:n,price:p,pay:e.pay})}
+  for(const e of sExtras){const n=e.name.trim(),p=parseMoney(e.price);if(!n&&!String(e.price).trim())continue;if(!n){err=err||'Məhsulun adını yazın.';continue}if(!(p>0)&&!(p===0&&String(e.price).trim()==='0'&&lc(n)==='stiker')){err=err||`«${n}» üçün qiyməti tam manatla yazın.`;continue}extras.push({name:n,price:p,pay:e.pay})}
   const pr=paid&&price>0?price:0;
   const cash=(sPay==='cash'?pr:0)+extras.filter(e=>e.pay==='cash').reduce((a,e)=>a+e.price,0);
   const card=(sPay==='card'?pr:0)+extras.filter(e=>e.pay==='card').reduce((a,e)=>a+e.price,0);
