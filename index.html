@@ -216,9 +216,9 @@ details[open] summary{margin-bottom:10px}
 .cabimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cabimg img.bg{object-fit:cover;filter:blur(12px) brightness(.65);transform:scale(1.25)}
 .cabimg.none{display:grid;place-items:center;font-size:34px;color:var(--accent)}
-.cabtxt{display:grid;gap:1px;padding:8px 10px 9px}.cabtxt b{font-size:14px}.cabtxt small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cabtxt{display:grid;gap:1px;padding:10px 12px}.cabtxt b{font-size:14px}.cabtxt small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cabcard.on .cabtxt{background:var(--ink);color:#fff}.cabcard.on .cabtxt small{color:#ffffffb0}
-.busy{position:absolute;top:7px;left:7px;font-size:10px;font-weight:750;padding:3px 8px;border-radius:99px;background:#e7f7efe6;color:var(--green)}
+.busy{align-self:flex-start;margin:0 12px 10px;font-size:10px;font-weight:750;padding:3px 8px;border-radius:99px;background:#e7f7efe6;color:var(--green)}
 .busy.on{background:#fff1dfeb;color:var(--orange)}
 .minsgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.minsgrid .pick{width:auto;min-width:0;margin:0}
 .pick.mn{display:grid;justify-items:center;align-content:center;gap:4px;padding:8px 4px;min-height:58px}
@@ -545,12 +545,12 @@ dialog{border-radius:22px;box-shadow:0 30px 80px #10161a40}
 
   <!-- ============ SEANSLAR ============ -->
   <section id="ses" class="page hidden">
-    <div class="phead"><div><div class="ptitle">Seans yaz</div><div class="psub" id="psSes"></div></div><div class="pact"><button type="button" class="secondary" data-xopen>🔄 Xırda əlavə et</button><button type="button" class="secondary" data-go="allses">Bütün seanslar →</button></div></div>
+    <div id="psSes" hidden></div>
     <div id="sesClosed" class="notice warn hidden" style="margin-bottom:16px">Kassa bağlıdır. Seans yazmaq üçün əvvəlcə <a href="#" data-go="home">kassanı açın</a>.</div>
     <div id="chgAlert" class="chgalert hidden" role="status"></div>
     <div id="owedBox" class="card owedcard hidden"></div>
     <div class="card">
-      <div class="row sesheadrow"><h2 id="sesTitle">Yeni seans</h2><div class="modeseg" role="group" aria-label="Nə yazılır?"><button type="button" class="on" data-smode="ses">Seans</button><button type="button" data-smode="sale">Yalnız abonement / məhsul</button></div><span class="badge" id="sesCount">Bu gün: 0 seans</span></div>
+      <div class="row sesheadrow"><h2 id="sesTitle">Yeni seans</h2><div class="modeseg" role="group" aria-label="Nə yazılır?"><button type="button" class="on" data-smode="ses">Seans</button><button type="button" data-smode="sale">Yalnız abonement / məhsul</button></div><span class="badge" id="sesCount">Bu gün: 0 seans</span><div class="pact" style="margin-left:auto"><button type="button" class="secondary sm" data-xopen>🔄 Xırda əlavə et</button><button type="button" class="secondary sm" data-go="allses">Bütün seanslar →</button></div></div>
       <fieldset id="sesSet" class="plain">
       <form id="sesForm" class="sesgrid sectiongap" novalidate>
         <div class="stack">
@@ -2116,7 +2116,7 @@ const cabModel=c=>state.cabModels?.[c]||'';
 function cabBusy(c){const s=state.active;if(!s)return 0;const l=sessOf(s).filter(v=>!v.voided&&v.cab===c).at(-1);if(!l)return 0;const left=Math.ceil((new Date(l.time).getTime()+l.min*60000-Date.now())/60000);return left>0?left:0}
 function renderCabs(){
   const box=$('sCabs'),key=state.cabinets.map(c=>c+':'+cabType(c)+':'+cabModel(c)).join('|');
-  if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=state.cabinets.map(c=>{const m=cabModel(c),img=CAB_IMG[m];return `<button type="button" class="cabcard" data-cab="${esc(c)}" aria-label="Kabinet ${esc(c)} ${esc(m)}">${img?`<span class="cabimg"><img class="bg" src="${img}" alt=""><img src="${img}" alt=""></span>`:'<span class="cabimg none">☀</span>'}<span class="cabtxt"><b>Kabinet ${esc(c)}</b><small>${esc(m||CAB_T[cabType(c)])}${m?' · '+CAB_T[cabType(c)]:''}</small></span><span class="busy"></span></button>`}).join('')}
+  if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=state.cabinets.map(c=>{const m=cabModel(c),img=CAB_IMG[m];return `<button type="button" class="cabcard" data-cab="${esc(c)}" aria-label="Kabinet ${esc(c)} ${esc(m)}"><span class="cabtxt"><b>Kabinet ${esc(c)}</b><small>${esc(m||CAB_T[cabType(c)])}${m?' · '+CAB_T[cabType(c)]:''}</small></span><span class="busy"></span></button>`}).join('')}
   box.querySelectorAll('[data-cab]').forEach(b=>{b.classList.toggle('on',b.dataset.cab===sCab);const left=cabBusy(b.dataset.cab),el=b.querySelector('.busy');el.textContent=left?`Məşğul · ${left} dəq`:'Boş';el.classList.toggle('on',!!left)});
 }
 const priceFor=(c,m)=>c&&m>0?(state.priceTable[cabType(c)]||{})[m]??null:null;
